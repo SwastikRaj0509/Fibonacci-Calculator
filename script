@@ -1,0 +1,40 @@
+function generateIterative() {
+    let n = parseInt(document.getElementById("numInput").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(n) || n <= 0) {
+        result.innerText = "⚠️ Enter a valid number!";
+        return;
+    }
+
+    let fib = [0, 1];
+
+    for (let i = 2; i < n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+    }
+
+    result.innerText = "Iteration: " + fib.slice(0, n).join(", ");
+}
+
+function fibRecursive(n) {
+    if (n <= 1) return n;
+    return fibRecursive(n - 1) + fibRecursive(n - 2);
+}
+
+function generateRecursive() {
+    let n = parseInt(document.getElementById("numInput").value);
+    let result = document.getElementById("result");
+
+    if (isNaN(n) || n <= 0) {
+        result.innerText = "⚠️ Enter a valid number!";
+        return;
+    }
+
+    let fib = [];
+
+    for (let i = 0; i < n; i++) {
+        fib.push(fibRecursive(i));
+    }
+
+    result.innerText = "Recursion: " + fib.join(", ");
+}
